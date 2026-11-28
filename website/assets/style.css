@@ -1,0 +1,59 @@
+.dt-column-header {
+  display: flex;
+  gap: 4px;
+}
+
+.dt-column-order[role="button"] {
+  --pico-border-width: 0;
+  display: inline-block;
+  margin-left: auto;
+  background-color: var(--pico-secondary-background);
+  padding: 4px;
+  width: 2rem;
+  line-height: 1;
+  align-self: center;
+}
+.dt-column-order[role="button"]::before {
+  content: "\2022";
+}
+
+.dt-ordering-asc .dt-column-order[role="button"] {
+  background-color: var(--pico-background-color);
+}
+.dt-ordering-asc .dt-column-order[role="button"]::before {
+  content: "\25B2";
+}
+.dt-ordering-desc .dt-column-order[role="button"] {
+  background-color: var(--pico-background-color);
+}
+.dt-ordering-desc .dt-column-order[role="button"]::before {
+  content: "\25BC";
+}
+
+.dt-layout-row:has(.dt-search) {
+  padding: calc(var(--pico-spacing) / 2) var(--pico-spacing);
+  position: sticky;
+  top: 0;
+}
+
+.dt-search > label {
+  display: none;
+}
+.dt-search > input {
+  margin-bottom: 0;
+}
+
+#models th {
+  cursor: pointer;
+}
+
+.dt-type-date,
+.dt-type-numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.updated {
+  padding: var(--pico-spacing) var(--pico-spacing) 0;
+  text-align: right;
+}

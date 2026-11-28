@@ -1,0 +1,56 @@
+---
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ site.title }}</title>
+
+    <link rel="shortcut icon" href="https://www.google.com/s2/favicons?sz=32&domain=vercel.com" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.classless.css"
+    />
+    <link rel="stylesheet" href="{{ site.baseurl }}assets/style.css" />
+  </head>
+  <body>
+    <div class="updated">
+      <small>
+        Last updated
+        <time datetime="{{ 'now' | date_to_xmlschema }}"> {{ 'now' | date_to_long_string }} </time>
+      </small>
+    </div>
+    <table id="models">
+      <thead>
+        <tr>
+          <th class="col-model">Model</th>
+          <th class="col-context">Context</th>
+          <th class="col-input">Input ($)</th>
+          <th class="col-output">Output ($)</th>
+          <th class="col-release">Release</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for model in site.data.models %}
+        <tr>
+          <td>
+            <code>{{ model.name }}</code>
+          </td>
+          <td>{{ model.context }}</td>
+          <td data-cached="{{ model.cachedInput }}">{{ model.input }}</td>
+          <td>{{ model.output }}</td>
+          <td>{{ model.release }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/datatables.net@3.1.6/js/dataTables.min.js"
+    ></script>
+    <script defer src="{{ site.baseurl }}assets/main.js"></script>
+  </body>
+</html>
