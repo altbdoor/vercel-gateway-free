@@ -1,0 +1,78 @@
+name: Build the site
+on:
+  push:
+    branches: ["master"]
+  workflow_dispatch: {}
+  schedule:
+    - cron: "0 20 * * *"
+      timezone: "Asia/Kuala_Lumpur"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    env:
+      GOJEKYLL_VERSION: 0.3.1
+
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: "go.mod"
+          cache: true
+
+      - name: Run main script
+        run: |
+          curl --location --output 'models.html' 'https://vercel.com/ai-gateway/models'
+          go run main.go -parse models.html > website/_data/models.json
+
+      - name: Fetch gojekyll
+        run: |
+          filename="gojekyll_Linux_x86_64v1.tar.gz"
+          url="https://github.com/osteele/gojekyll/releases/download/v${GOJEKYLL_VERSION}/${filename}"
+          curl --location --output gojekyll.tar.gz "${url}"
+
+          tar xzf gojekyll.tar.gz
+          ./gojekyll --version
+
+      - uses: actions/configure-pages@v6
+        id: pages
+
+      - name: Build the site
+        run: |
+          JEKYLL_URL="${{ steps.pages.outputs.origin }}"
+          JEKYLL_BASEURL="${{ steps.pages.outputs.base_path }}"
+
+          echo "(i) JEKYLL_URL = $JEKYLL_URL"
+          echo "(i) JEKYLL_BASEURL = $JEKYLL_BASEURL"
+
+          ./gojekyll build --source website --destination _site --baseurl "$JEKYLL_BASEURL"
+
+      - name: Sanitize referrer policy
+        run: |
+          curl --location --remote-name https://github.com/altbdoor/clean-links/releases/latest/download/clean-links-linux.tgz
+          tar xzf clean-links-linux.tgz
+          ./clean-links run --fix-all ./_site/
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: "./_site"
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
