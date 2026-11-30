@@ -57,3 +57,7 @@
   padding: var(--pico-spacing) var(--pico-spacing) 0;
   text-align: right;
 }
+
+.dt-info {
+  padding: 0 var(--pico-spacing) var(--pico-spacing);
+}

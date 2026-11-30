@@ -1,4 +1,18 @@
-const thousandFmt = new Intl.NumberFormat();
+/** @param {Date} value */
+const dateFmt = (value) => {
+  return value.toLocaleDateString(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
+
+const updated = document.querySelector(".updated time");
+if (updated?.dateTime) {
+  updated.textContent = dateFmt(new Date(updated.dateTime));
+}
+
+const numberFmt = new Intl.NumberFormat();
 
 /** @type {Number} value */
 const decimalsFmt = (value) => {
@@ -8,9 +22,12 @@ const decimalsFmt = (value) => {
   });
 };
 
+// keep a sort active on every column click
+DataTable.defaults.column.orderSequence = ["asc", "desc"];
+
 new DataTable("#models", {
   paging: false,
-  info: false,
+  // info: false,
   order: [[4, "desc"]],
   columnDefs: [
     {
@@ -57,14 +74,14 @@ new DataTable("#models", {
       targets: ".col-context",
       render: (data, type) => {
         const value = Number(String(data).trim());
-        return type === "display" ? thousandFmt.format(value) : value;
+        return type === "display" ? numberFmt.format(value) : value;
       },
     },
     {
       targets: ".col-release",
       render: (data, type) => {
         const value = new Date(String(data).trim());
-        return type === "display" ? value.toLocaleDateString() : value;
+        return type === "display" ? dateFmt(value) : value;
       },
     },
   ],

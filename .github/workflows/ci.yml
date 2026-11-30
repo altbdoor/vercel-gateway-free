@@ -23,12 +23,12 @@ jobs:
 
     runs-on: ubuntu-slim
     steps:
-      - name: Set timezone
-        run: |
-          TZ_NAME='Asia/Kuala_Lumpur'
-          sudo ln --symbolic --force "/usr/share/zoneinfo/${TZ_NAME}" /etc/localtime
-          printf '%s\n' "${TZ_NAME}" | sudo tee /etc/timezone
-          date
+      # - name: Set timezone
+      #   run: |
+      #     TZ_NAME='Asia/Kuala_Lumpur'
+      #     sudo ln --symbolic --force "/usr/share/zoneinfo/${TZ_NAME}" /etc/localtime
+      #     printf '%s\n' "${TZ_NAME}" | sudo tee /etc/timezone
+      #     date
 
       - uses: actions/checkout@v7
 
