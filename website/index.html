@@ -36,7 +36,9 @@
         {% for model in site.data.models %}
         <tr>
           <td>
-            <code>{{ model.name }}</code>
+            <a href="https://vercel.com/ai-gateway/models/{{ model.name }}" target="_blank">
+              <code>{{ model.name }}</code>
+            </a>
           </td>
           <td>{{ model.context }}</td>
           <td data-cached="{{ model.cachedInput }}">{{ model.input }}</td>
