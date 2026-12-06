@@ -9,7 +9,13 @@ const dateFmt = (value) => {
 
 const updated = document.querySelector(".updated time");
 if (updated?.dateTime) {
-  updated.textContent = dateFmt(new Date(updated.dateTime));
+  updated.textContent = new Date(updated.dateTime).toLocaleString(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
 }
 
 const numberFmt = new Intl.NumberFormat();
